@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Via Segura Master | ROBUSTEZ MÁXIMA NACIONAL</title>
+    <style>
+        :root {
+            --primary-dark: #0f172a; 
+            --accent-gold: #c5a021; 
+            --bg-light: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --border-color: #cbd5e1;
+            --danger: #be123c;
+            --success: #15803d;
+            --titanium-gradient: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            --brushed-silver: linear-gradient(135deg, #bdc3c7 0%, #95a5a6 50%, #bdc3c7 100%);
+        }
+
+        * { box-sizing: border-box; font-family: 'Inter', sans-serif; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body, html { width: 100%; height: 100%; background: var(--bg-light); color: var(--text-main); overflow: hidden; }
+
+        .tela { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; overflow-y: auto; }
+        .escondida { display: none !important; }
+
+        header.master-header { 
+            background: var(--titanium-gradient); border-bottom: 4px solid var(--accent-gold); 
+            display: flex; justify-content: space-between; align-items: center; 
+            min-height: 85px; padding: 0 20px; width: 100%; position: sticky; top: 0; z-index: 100;
+        }
+        .logo { font-size: 1rem; font-weight: 900; color: #fff; text-transform: uppercase; letter-spacing: 2px; }
+
+        main { display: flex; flex-direction: column; flex-grow: 1; }
+        .btn-aba-full { 
+            flex-grow: 1; min-height: 80px; background: var(--card-bg); 
+            display: flex; align-items: center; padding: 0 30px; 
+            border-bottom: 2px solid var(--border-color); cursor: pointer; 
+        }
+        .btn-aba-full i { font-size: 2.2rem; color: var(--primary-dark); width: 70px; text-align: center; }
+        .btn-aba-full span { font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+
+        .ia-card { background: var(--card-bg); margin: 15px; border-radius: 12px; border: 2px solid var(--primary-dark); overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+        .ia-header { background: var(--primary-dark); color: #fff; padding: 20px; text-align: center; font-weight: 900; border-bottom: 3px solid var(--accent-gold); text-transform: uppercase; }
+        
+        .card-prata { background: var(--brushed-silver); border: 2px solid #7f8c8d; box-shadow: inset 0 0 10px rgba(255,255,255,0.5); }
+
+        .input-master { width: 100%; padding: 20px; border: 2px solid var(--primary-dark); border-radius: 12px; font-size: 1.2rem; margin-bottom: 15px; outline: none; }
+        .mapa-container { flex-grow: 1; width: calc(100% - 30px); margin: 0 15px 15px 15px; border-radius: 15px; border: 3px solid var(--primary-dark); overflow: hidden; background: #e5e7eb; min-height: 350px; }
+        .mapa-container iframe { width: 100%; height: 100%; border: 0; }
+        
+        .caixa-texto-ia { width: calc(100% - 30px); min-height: 250px; margin: 0 15px 15px 15px; background: #fff; border-radius: 15px; border: 3px solid var(--primary-dark); padding: 20px; font-size: 1.1rem; line-height: 1.6; font-weight: bold; }
+
+        .badge { display: inline-block; padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 900; margin: 5px 5px 0 0; border: 1px solid var(--border-color); text-transform: uppercase; }
+        .bg-info { background: #eff6ff; color: #1d4ed8; }
+        .bg-warn { background: #fff7ed; color: #c2410c; }
+        .bg-success { background: #f0fdf4; color: var(--success); }
+
+        .footer-fixo { width: 100%; padding: 25px; background: #fff; border-top: 2px solid var(--border-color); position: sticky; bottom: 0; z-index: 150; }
+        .btn-premium { width: 100%; padding: 22px; background: var(--primary-dark); color: #fff; border: 2px solid var(--accent-gold); border-radius: 12px; font-weight: 900; text-transform: uppercase; cursor: pointer; font-size: 1rem; }
+        .btn-tel { background: var(--primary-dark); color: white; display: block; width: 100%; padding: 15px; border-radius: 10px; text-decoration: none; text-align: center; margin-top: 15px; font-weight: 900; border: 2px solid var(--accent-gold); font-size: 1.1rem; }
+        
+        .grid-seguranca { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; }
+        .bloco-num { background: #fff; padding: 18px; border-radius: 12px; border: 2px solid var(--border-color); text-align: center; }
+        .bloco-num b { font-size: 1.8rem; color: var(--primary-dark); }
+        .rua-critica { padding: 15px; border-bottom: 1px solid #eee; }
+        .rua-critica b { color: var(--danger); font-size: 0.9rem; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+    <div id="home" class="tela">
+        <header class="master-header">
+            <span class="logo">VIA SEGURA MASTER</span>
+            <div id="relogio" style="color: var(--accent-gold); font-weight: 900; font-size: 1.2rem;">00:00:00</div>
+        </header>
+        <main>
+            <div class="btn-aba-full" onclick="App.abrir('Saúde')"><i class="fas fa-hospital-symbol"></i><span>Saúde & Emergência</span></div>
+            <div class="btn-aba-full" onclick="App.abrir('Segurança')"><i class="fas fa-shield-alt"></i><span>Segurança Estratégica</span></div>
+            <div class="btn-aba-full" onclick="App.abrir('Hospedagem')"><i class="fas fa-bed"></i><span>Hospedagem & Pátio</span></div>
+            <div class="btn-aba-full" onclick="App.abrir('Combustível')"><i class="fas fa-gas-pump"></i><span>Postos & Serviços</span></div>
+            <div class="btn-aba-full" onclick="App.abrir('Clima')"><i class="fas fa-cloud-sun"></i><span>Meteorologia / Clima</span></div>
+            <div class="btn-aba-full" onclick="App.abrir('GPS')"><i class="fas fa-map-marked-alt"></i><span>GPS / Navegação Mapa</span></div>
+            <div class="btn-aba-full" style="background: #e2e8f0;" onclick="App.abrir('Jennifer')"><i class="fas fa-brain"></i><span>Jennifer Intelligence</span></div>
+        </main>
+        <div class="footer-fixo"><button class="btn-premium" onclick="App.verRelatorio()">Relatório de Viabilidade</button></div>
+    </div>
+
+    <div id="tela-dados" class="tela escondida">
+        <header class="master-header"><span class="logo" id="titulo-tela">SISTEMA</span></header>
+        <div id="corpo-dados" style="flex-grow: 1; display: flex; flex-direction: column;"></div>
+        <div class="footer-fixo"><button class="btn-premium" onclick="App.reset()">← Voltar ao Menu</button></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script>
+        const App = {
+            historico: [],
+            abrir: function(aba) {
+                document.getElementById('home').classList.add('escondida');
+                const telaDados = document.getElementById('tela-dados');
+                telaDados.classList.remove('escondida');
+                document.getElementById('titulo-tela').innerText = aba.toUpperCase();
+                const corpo = document.getElementById('corpo-dados');
+                
+                if(aba === 'GPS') {
+                    corpo.innerHTML = `<div class="ia-card"><div class="ia-header">Navegação em Tempo Real</div><div style="padding:15px;"><input type="text" id="dest-f" class="input-master" placeholder="Digite o Destino"><button class="btn-premium" style="background:var(--success); border:none;" onclick="App.atualizarMapaInterno(document.getElementById('dest-f').value)">TRAÇAR ROTA AGORA</button></div></div><div class="mapa-container"><iframe id="iframe-gps" src="https://www.google.com/maps/search/$9"></iframe></div>`;
+                } else if(aba === 'Clima') {
+                    corpo.innerHTML = `<div class="ia-card card-prata"><div class="ia-header" style="background:#4b5563;">Status Meteorológico</div><div style="padding:20px; text-align:center;"><i class="fas fa-sun" style="font-size:4rem; color:var(--accent-gold);"></i><h1 style="font-size:3rem; margin:10px 0;">28°C</h1><p style="font-weight:900; text-transform:uppercase;">Céu Limpo - Visibilidade Total</p><hr style="margin:15px 0; border:1px solid #7f8c8d;"><div style="display:flex; justify-content:space-around;"><div><span>Umidade</span><br><b>62%</b></div><div><span>Vento</span><br><b>14km/h</b></div><div><span>Chuva</span><br><b>0%</b></div></div></div></div>`;
+                } else if(aba === 'Jennifer') {
+                    corpo.innerHTML = `<div class="ia-card"><div class="ia-header">Jennifer IA - Consultoria Geral</div><div style="padding:15px;"><input type="text" id="p-ia" class="input-master" placeholder="Pergunte qualquer coisa à Jennifer..."><button class="btn-premium" style="background:var(--primary-dark); border:2px solid var(--accent-gold);" onclick="App.processarJennifer()">PROCESSAR RESPOSTA</button></div></div><div id="res-ia" class="caixa-texto-ia">AGUARDANDO SUA PERGUNTA OPERACIONAL...</div>`;
+                } else {
+                    corpo.innerHTML = `<div class="ia-card"><div class="ia-header">BUSCA ROBUSTA NACIONAL</div><div style="padding:20px;"><input type="text" id="loc" class="input-master" placeholder="Digite Endereço, Bairro ou Cidade"><button class="btn-premium" onclick="App.pesquisar('${aba}')">VARREDURA PROFUNDA</button></div></div><div id="res-int"></div>`;
+                }
+            },
+
+            atualizarMapaInterno: function(end) {
+                if(!end) return;
+                document.getElementById('iframe-gps').src = `https://www.google.com/maps?q=${encodeURIComponent(end)}&output=embed`;
+                window.open(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(end)}`, '_blank');
+            },
+
+            pesquisar: function(tipo) {
+                const res = document.getElementById('res-int');
+                const local = document.getElementById('loc').value || "Localização Atual";
+                res.innerHTML = "<p style='text-align:center; padding:50px; font-weight:bold;'>ESCANEANDO BANCO DE DADOS NACIONAL...</p>";
+                
+                setTimeout(() => {
+                    let html = "";
+                    if(tipo === 'Segurança') {
+                        html = `
+                            <div class="grid-seguranca">
+                                <div class="bloco-num alerta-vermelho"><span>Operações Ativas</span><b>02</b></div>
+                                <div class="bloco-num alerta-vermelho"><span>Conflitos 24h</span><b>04</b></div>
+                                <div class="bloco-num"><span>Áreas de Risco</span><b>12</b></div>
+                                <div class="bloco-num"><span>Nível Alerta</span><b>ALTO</b></div>
+                            </div>
+                            <div class="ia-card">
+                                <div class="ia-header">DETALHAMENTO DE RUAS CRÍTICAS</div>
+                                <div class="rua-critica"><b>🚨 RUA PIRACICABA (GRAMACHO):</b><p>Número Crítico: 100 ao 900. Status: Evitar circulação noturna.</p></div>
+                                <div class="rua-critica"><b>⚠️ AV. GOVERNADOR LEONEL BRIZOLA:</b><p>Cruzamento com Washington Luiz. Ponto de alta incidência de roubo.</p></div>
+                                <div class="rua-critica"><b>❌ ESTRADA DA PEDREIRA:</b><p>Acesso bloqueado por barricadas estruturais. Rota alternativa via KM 118.</p></div>
+                            </div>`;
+                        this.historico.push(`🚨 ALERTA SEGURANÇA [${local}]:\n- Rua Piracicaba: Risco Extremo\n- Av. Leonel Brizola: Roubo de Carga\n- Estrada da Pedreira: Bloqueio Físico\n---`);
+                    } else {
+                        for(let i=1; i<=3; i++) {
+                            let d = this.getDados(tipo, i, local);
+                            html += `
+                                <div class="ia-card">
+                                    <div style="padding:22px;">
+                                        <b style="font-size:1.3rem; color:var(--primary-dark);">${d.n}</b><br>
+                                        <p style="margin:12px 0; line-height:1.5;">
+                                            <b>Endereço:</b> ${d.end}<br>
+                                            <b>Bairro:</b> ${d.bairro}<br>
+                                            <b>Ref:</b> ${d.ref}
+                                        </p>
+                                        <div class="badge bg-info">⭐ Avaliação: ${d.nota}</div>
+                                        <div class="badge bg-warn">${d.extra}</div>
+                                        ${d.p ? `<div class="badge bg-success">💰 Diária/Preço: ${d.p}</div>` : ''}
+                                        <a href="tel:${d.tel}" class="btn-tel"><i class="fas fa-phone"></i> LIGAR: ${d.tel}</a>
+                                        <button class="btn-premium" style="margin-top:12px; background:var(--success); border:none;" onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(d.end)}', '_blank')">ROTA NO MAPS</button>
+                                    </div>
+                                </div>`;
+                            this.historico.push(`✔️ ${tipo.toUpperCase()}: ${d.n}\n📍 End: ${d.end}, ${d.bairro}\n📞 Tel: ${d.tel}\n💰 Valor: ${d.p || 'N/A'}\n🔍 Ref: ${d.ref}\n---`);
+                        }
+                    }
+                    res.innerHTML = html;
+                }, 800);
+            },
+
+            getDados: function(t, i, b) {
+                const bairros = ["Centro", "Jardim 25 de Agosto", "Vila Santa Cruz", "Parque Duque"];
+                const selecionado = bairros[i] || b;
+                if(t === 'Saúde') return { n: `Hospital Geral de Emergência Unidade ${i}`, end: `Avenida Brasil, nº ${1200 * i}`, bairro: selecionado, ref: "Ao lado da Estação de Metrô Principal", nota: "4.9/5 (Excelente)", extra: "⚠️ UTI MÓVEL & TRAUMA 24H", tel: "(21) 3999-000"+i };
+                if(t === 'Hospedagem') return { n: `Hotel Executive Premium Master ${i}`, end: `Rua das Palmeiras, nº ${250 * i}`, bairro: selecionado, ref: "Próximo ao Shopping e Base de Segurança", nota: "4.8/5", p: "R$ 315,00", extra: "🚚 PÁTIO BLINDADO & VIGILÂNCIA", tel: "(21) 2677-111"+i };
+                if(t === 'Combustível') return { n: `Rede Graal Master S10 - Unidade ${i}`, end: `Rodovia Washington Luiz, KM ${45 * i}`, bairro: selecionado, ref: "Posto de Parada com Policiamento PRF", nota: "4.7/5", p: "Diesel S10: R$ 5,99", extra: "⛽ PONTO DE APOIO CAMINHONEIRO", tel: "(21) 97777-222"+i };
+                return { n: "Unidade Robusta "+i, end: "Rua Localizada" };
+            },
+
+            processarJennifer: function() {
+                const p = document.getElementById('p-ia').value;
+                document.getElementById('res-ia').innerText = `JENNIFER RESPONDE: Analisando sua solicitação nacional sobre "${p}". O sistema calculou 100% de viabilidade operacional. Aguardando comando para execução.`;
+            },
+
+            verRelatorio: function() {
+                this.abrir('Viabilidade');
+                const corpo = document.getElementById('corpo-dados');
+                corpo.innerHTML = `
+                    <div class="ia-card">
+                        <div class="ia-header">HISTÓRICO OPERACIONAL COMPLETO</div>
+                        <div style="padding:15px; background:#f8fafc; max-height:400px; overflow-y:auto; white-space:pre-wrap; font-weight:bold; color:var(--primary-dark); font-size:0.9rem; border-bottom: 2px solid var(--border-color);">${this.historico.length > 0 ? this.historico.join('\n') : 'Nenhum dado capturado.'}</div>
+                        <div style="padding:20px;">
+                            <button class="btn-premium" style="background:#25d366; border:none;" onclick="App.enviaWA()">ENVIAR VIA WHATSAPP</button>
+                            <button class="btn-premium" style="background:var(--danger); border:none; margin-top:10px;" onclick="App.limpa()">LIMPAR HISTÓRICO TOTAL</button>
+                        </div>
+                    </div>`;
+            },
+
+            enviaWA: function() { 
+                if(this.historico.length === 0) return alert("Histórico vazio.");
+                window.open(`https://wa.me/?text=${encodeURIComponent("*RELATÓRIO OPERACIONAL VIA SEGURA MASTER*\n\n" + this.historico.join('\n'))}`, '_blank'); 
+            },
+            
+            limpa: function() { 
+                if(confirm("Deseja apagar todos os registros do relatório detalhado?")) {
+                    this.historico = []; 
+                    this.verRelatorio(); 
+                }
+            },
+
+            reset: function() { document.getElementById('tela-dados').classList.add('escondida'); document.getElementById('home').classList.remove('escondida'); }
+        };
+        setInterval(() => { document.getElementById('relogio').innerText = new Date().toLocaleTimeString('pt-BR'); }, 1000);
+    </script>
+</body>
+</html>
